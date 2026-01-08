@@ -1,0 +1,135 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row mt-4">
+  <div class="col-8 offset-2">
+
+    <h3 class="mb-3">Edit Listing</h3>
+
+    <form 
+      method="POST"
+      action="/listings/<%= listing._id %>?_method=PUT"
+      enctype="multipart/form-data"
+      class="needs-validation"
+      novalidate
+    >
+
+      <!-- Title -->
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input 
+          type="text"
+          name="listing[title]"
+          value="<%= listing.title %>"
+          class="form-control"
+          required
+        >
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea 
+          name="listing[description]"
+          class="form-control"
+          rows="3"
+          required
+        ><%= listing.description %></textarea>
+      </div>
+
+      <!-- Category -->
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select name="listing[category]" class="form-select" required>
+          <option value="">Select category</option>
+          <% ["Trending","Rooms","Iconic Cities","Beaches","Mountains","Castles","Camping","Farms"].forEach(cat => { %>
+            <option value="<%= cat %>" <%= listing.category === cat ? "selected" : "" %>>
+              <%= cat %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+<!-- Amenities -->
+<div class="mb-3">
+  <label class="form-label">Amenities</label>
+
+  <div class="row">
+    <% 
+      const amenitiesEnum = [
+        "Wi-Fi",
+        "TV",
+        "Free parking on premises",
+        "Smoking allowed",
+        "Cleaning available during stay",
+        "Kitchen",
+        "Washing machine",
+        "Air conditioning",
+        "Hot water",
+        "First aid kit"
+      ];
+    %>
+
+    <% amenitiesEnum.forEach(am => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            name="listing[amenities][]"
+            value="<%= am %>"
+            id="amenity-<%= am.replace(/\s+/g, '-').toLowerCase() %>"
+            <%= listing.amenities.includes(am) ? "checked" : "" %>
+          >
+          <label
+            class="form-check-label"
+            for="amenity-<%= am.replace(/\s+/g, '-').toLowerCase() %>"
+          >
+            <%= am %>
+          </label>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+
+      <!-- Current Image -->
+      <div class="mb-3">
+        <label class="form-label">Current Image</label><br>
+        <img 
+          src="<%= listing.image.url %>"
+          class="img-fluid rounded shadow-sm"
+          style="max-height: 200px; object-fit: cover;"
+        >
+      </div>
+
+      <!-- Upload New Image -->
+      <div class="mb-3">
+        <label class="form-label">Upload New Image</label>
+        <input type="file" name="listing[image]" class="form-control">
+      </div>
+
+      <!-- Price & Country -->
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Price</label>
+          <input type="number" name="listing[price]" value="<%= listing.price %>" class="form-control" required>
+        </div>
+
+        <div class="col-md-8 mb-3">
+          <label class="form-label">Country</label>
+          <input type="text" name="listing[country]" value="<%= listing.country %>" class="form-control" required>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="mb-3">
+        <label class="form-label">Location</label>
+        <input type="text" name="listing[location]" value="<%= listing.location %>" class="form-control" required>
+      </div>
+
+      <button class="btn btn-dark mt-2 mb-4">Update Listing</button>
+
+    </form>
+  </div>
+</div>

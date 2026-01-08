@@ -1,0 +1,903 @@
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* edit page */
+.edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+
+
+/* boilerplate */
+.main-content {
+  flex: 1;
+}
+
+
+
+
+
+.listing-title {
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.show-image-wrapper img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.booking-card {
+  position: sticky;
+  top: 90px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.btn-clr {
+  background: linear-gradient(135deg, #dc3545, #a71d2a);
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+.section-heading {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.amenities-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.amenities-list li {
+  list-style: none;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+/* ================= LEAVE REVIEW FORM ================= */
+.review-form {
+  margin: 2rem 0;
+}
+
+.review-form h4 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.review-form textarea {
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  resize: none;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  transition: border-color 0.2s;
+}
+
+.review-form textarea:focus {
+  outline: none;
+  border-color: #333;
+}
+
+.review-form button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.review-form button:hover {
+  background-color: #222;
+  transform: translateY(-2px);
+}
+
+/* ================= REVIEWS GRID ================= */
+.reviews-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.review-card {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.review-header b {
+  font-size: 1rem;
+  color: #333;
+}
+
+.review-text {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}
+
+/* Optional spacing for starability inside review cards */
+.review-header .starability-result {
+  margin-left: 0.5rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .review-card {
+    padding: 0.75rem 1rem;
+  }
+
+  .review-form textarea {
+    font-size: 0.95rem;
+  }
+
+  .review-form button {
+    width: 100%;
+  }
+}
+.things-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.info-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+#map {
+  width: 100%;
+  height: 400px;  /* Give a visible height */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+/* Responsive side-by-side */
+@media (max-width: 992px) {
+  .row.mt-5 {
+    flex-direction: column;
+  }
+
+  .calendar-card {
+    margin-top: 20px;
+  }
+}
+
+
+
+/* ---------------- NAVBAR ---------------- */
+.airbnb-nav {
+  background: #fff;
+  padding: 0.8rem 1rem;
+  transition: box-shadow 0.3s ease;
+}
+
+.airbnb-logo {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ff385c !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.airbnb-logo span {
+  color: #ff385c;
+}
+
+/* CENTERED SEARCH BAR */
+.navbar-search-wrapper {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.search-form {
+  display: flex;
+  width: 400px;
+  max-width: 80%;
+}
+
+.search-input {
+  flex-grow: 1;
+  border-radius: 30px 0 0 30px;
+  padding: 6px 14px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+.search-btn {
+  border-radius: 0 30px 30px 0;
+  border: none;
+  background-color: #ff385c;
+  color: #fff;
+  padding: 6px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn:hover {
+  background-color: #e03150;
+}
+
+/* RIGHT SIDE BUTTONS */
+.airbnb-btn, .airbnb-btn-outline, .airbnb-host {
+  border-radius: 20px;
+  padding: 6px 14px;
+  text-decoration: none;
+}
+
+.airbnb-btn {
+  background: #ff385c;
+  color: #fff;
+  border: none;
+}
+
+.airbnb-btn:hover {
+  background: #e03150;
+}
+
+.airbnb-btn-outline {
+  border: 1px solid #ddd;
+  color: #222;
+}
+
+.airbnb-btn-outline:hover {
+  background: #f7f7f7;
+}
+
+.airbnb-host {
+  font-weight: 500;
+  color: #222;
+}
+
+.airbnb-host:hover {
+  background: #f7f7f7;
+}
+
+/* PROFILE DROPDOWN */
+.airbnb-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  padding: 6px 10px;
+  background: #fff;
+}
+
+.airbnb-profile i {
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar-search-wrapper {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .search-form {
+    width: 100%;
+  }
+
+  .search-input {
+    border-radius: 30px;
+  }
+
+  .search-btn {
+    border-radius: 30px;
+  }
+}
+
+/* ============================
+   FILTER BAR – AIRBNB STYLE
+============================ */
+.filters-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+/* ============================
+   FILTER SCROLL AREA
+============================ */
+#filters {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* RIGHT FADE (Airbnb illusion) */
+.filters-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 80px;
+  top: 0;
+  width: 60px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, #fff);
+}
+
+/* ============================
+   FILTER CHIP
+============================ */
+.filter {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #e3e3e3;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #484848;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.filter i {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Hover */
+.filter:hover {
+  background: #f7f7f7;
+  border-color: #cfcfcf;
+}
+
+/* Active */
+.filter.active {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.filter.active i {
+  opacity: 1;
+}
+
+/* ============================
+   GST / TOTAL PRICE TOGGLE FIX
+============================ */
+.tax-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto; /* pushes it to the right of filters */
+  font-size: 0.8rem;
+  color: #555;
+  user-select: none;
+}
+
+/* Hide default checkbox completely */
+.tax-toggle .form-check-input {
+  appearance: none;        /* remove browser default */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  outline: none;           /* remove focus outline */
+  border: none;            /* remove default border */
+  width: 40px;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  box-shadow: none;        /* remove any shadows */
+}
+
+/* The toggle knob */
+.tax-toggle .form-check-input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3); /* subtle depth */
+}
+
+/* Checked state */
+.tax-toggle .form-check-input:checked {
+  background: #222;
+}
+
+.tax-toggle .form-check-input:checked::after {
+  transform: translateX(20px);
+}
+
+/* Label style */
+.tax-toggle .form-check-label {
+  cursor: pointer;
+  color: #555;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Hover effect */
+.tax-toggle:hover .form-check-label {
+  color: #222;
+}
+/* ============================
+   MOBILE FIX
+============================ */
+@media (max-width: 768px) {
+  .filters-wrapper::after {
+    right: 0;
+  }
+
+  .tax-toggle {
+    display: none; /* Airbnb hides it on mobile */
+  }
+}
+
+
+
+/* ============================
+   LISTING CARD
+============================ */
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.listing-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.listing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* ============================
+   IMAGE + OVERLAYS
+============================ */
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 260px;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.listing-card:hover img {
+    transform: scale(1.08);
+}
+
+/* Wishlist Heart */
+.wishlist {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    padding: 8px 10px;
+    font-size: 1.1rem;
+    color: #ff385c;
+}
+
+/* Price Badge */
+.price-badge {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.tax-info {
+  display: none;
+}
+
+/* ============================
+   CARD TEXT
+============================ */
+.card-body {
+    padding: 0.8rem 0.2rem;
+}
+
+.listing-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.listing-location {
+    font-size: 0.85rem;
+    color: #6a6a6a;
+}
+
+
+/*  */
+/* ===== BOOKING PAGE ===== */
+
+.booking-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* MAIN CARD */
+.booking-card-main {
+  border-radius: 14px;
+  border: 1px solid #eaeaea;
+  background: #ffffff;
+}
+
+/* HEADER */
+.booking-card-main h3 {
+  font-size: 1.4rem;
+}
+
+/* STATUS BADGES */
+.badge {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+/* ===== PAYMENT STATUS BADGES ===== */
+
+.payment-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+/* Pending */
+.payment-badge.pending {
+  background-color: #fff3cd;      /* soft yellow */
+  color: #856404;                 /* warm dark text */
+  border: 1px solid #ffe69c;
+}
+
+/* Paid (for consistency later) */
+.payment-badge.paid {
+  background-color: #e6f4ea;
+  color: #1e7e34;
+  border: 1px solid #b7e4c7;
+}
+/* ===== PAYMENT PENDING STATE ===== */
+
+.pending-box {
+  background: #fff8e1;
+  border: 1px solid #ffe0a3;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.pending-icon {
+  font-size: 1.8rem;
+  color: #ff9800;
+  margin-bottom: 6px;
+}
+
+.pending-text {
+  font-size: 0.95rem;
+  color: #5f5f5f;
+  margin-bottom: 0;
+}
+
+/* LISTING TITLE */
+.booking-card-main h5 {
+  font-weight: 600;
+}
+
+/* PRICE BOX */
+.price-box {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 0.95rem;
+}
+
+.price-box span {
+  color: #333;
+}
+
+/* TOTAL PRICE */
+.price-box .fw-bold span:last-child {
+  font-size: 1.05rem;
+}
+
+/* BUTTONS */
+.booking-card-main .btn-dark {
+  background-color: #ff385c; /* Airbnb red */
+  border: none;
+}
+
+.booking-card-main .btn-dark:hover {
+  background-color: #e03150;
+}
+
+.booking-card-main .btn-outline-dark {
+  border-color: #333;
+}
+
+.booking-card-main .btn-outline-dark:hover {
+  background-color: #f1f1f1;
+}
+
+/* ===== PAYMENT PENDING STATE ===== */
+
+.pending-box {
+  background: #fff8e1;
+  border: 1px solid #ffe0a3;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.pending-icon {
+  font-size: 1.8rem;
+  color: #ff9800;
+  margin-bottom: 6px;
+}
+
+.pending-text {
+  font-size: 0.95rem;
+  color: #5f5f5f;
+  margin-bottom: 0;
+}
+
+/* SUCCESS SECTION */
+.success-icon {
+  font-size: 3rem;
+}
+
+.success-text {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* QR CODE */
+.qr-box img {
+  border: 1px solid #eaeaea;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* PRINT MODE */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .booking-card-main,
+  .booking-card-main * {
+    visibility: visible;
+  }
+
+  .booking-card-main {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+
+  .btn {
+    display: none;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .booking-card-main {
+    padding: 1.2rem;
+  }
+
+  .booking-card-main h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Page background */
+.payment-container {
+  max-width: 1100px;
+}
+
+/* Card styling */
+.payment-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+/* Payment option row */
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.payment-option:hover {
+  background-color: #f5f5f5;
+}
+
+.payment-option input[type="radio"] {
+  transform: scale(1.2);
+  accent-color: #dc3545; /* bootstrap red */
+}
+
+/* Input fields */
+.payment-card input.form-control {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.payment-card input.form-control:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.25);
+}
+
+/* Payment summary */
+.payment-summary span {
+  font-size: 15px;
+}
+
+/* RED Pay Button */
+.btn-pay {
+  background: linear-gradient(135deg, #dc3545, #b02a37);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 17px;
+  transition: all 0.3s ease;
+}
+
+.btn-pay:hover {
+  background: linear-gradient(135deg, #b02a37, #8b1e2d);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(220, 53, 69, 0.35);
+}
+
+
+
+/* -------- AIRBNB STYLE FOOTER -------- */
+
+.airbnb-footer {
+  border-top: 1px solid #dddddd;
+  background-color: #fff;
+  padding: 18px 0;
+  font-size: 0.9rem;
+  color: #717171;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 24px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* LEFT SIDE */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer-left a {
+  color: #717171;
+  text-decoration: none;
+}
+
+.footer-left a:hover {
+  text-decoration: underline;
+}
+
+.footer-left .dot {
+  font-size: 0.8rem;
+}
+
+/* RIGHT SIDE */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-right a {
+  color: #222;
+  font-size: 1rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-right a:hover {
+  color: #ff385c;
+  transform: scale(1.15);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+

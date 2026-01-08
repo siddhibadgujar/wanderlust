@@ -1,0 +1,114 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="container payment-container mt-5">
+
+  <h3 class="fw-bold mb-4">Complete your payment-Put Fake Details here</h3>
+  <p class="text-muted mb-4">
+  This is a demo payment page. Do not use real card details.
+</p>
+
+  <div class="row justify-content-center">
+
+    <!-- LEFT -->
+    <div class="col-md-7">
+
+      <div class="card payment-card mb-4">
+        <div class="card-body">
+
+          <h5 class="fw-bold mb-3">Choose payment method</h5>
+
+          <!-- UPI -->
+          <div class="payment-option">
+            <input type="radio" name="payment" checked>
+            <span>UPI (Google Pay, PhonePe, Paytm)</span>
+          </div>
+
+          <!-- CARD -->
+          <div class="payment-option">
+            <input type="radio" name="payment">
+            <span>Credit / Debit Card</span>
+          </div>
+
+          <hr>
+
+         <!-- FAKE CARD FORM -->
+<div class="row">
+  <div class="col-md-12 mb-2">
+    <input 
+      class="form-control" 
+      placeholder="Card Number" 
+      maxlength="16"
+      inputmode="numeric"
+      required
+    >
+  </div>
+
+  <div class="col-md-6 mb-2">
+    <input 
+      class="form-control" 
+      placeholder="MM / YY"
+      maxlength="5"
+      required
+    >
+  </div>
+
+  <div class="col-md-6 mb-2">
+    <input 
+      class="form-control" 
+      placeholder="CVV"
+      maxlength="3"
+      inputmode="numeric"
+      required
+    >
+  </div>
+</div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-md-5">
+
+      <%
+        const gst = booking.amount * 0.18;
+        const total = booking.amount + gst;
+      %>
+
+      <div class="card payment-card">
+        <div class="card-body">
+
+          <h5 class="fw-bold mb-3">Payment summary</h5>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>Base price</span>
+            <span>₹ <%= booking.amount %></span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>GST (18%)</span>
+            <span>₹ <%= gst.toFixed(0) %></span>
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between fw-bold mb-3">
+            <span>Total</span>
+            <span>₹ <%= total.toFixed(0) %></span>
+          </div>
+
+          <form action="/bookings/<%= booking._id %>/pay" method="POST">
+            <button class="btn btn-pay w-100">
+              Pay ₹ <%= total.toFixed(0) %>
+            </button>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

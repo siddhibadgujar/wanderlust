@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-md airbnb-nav">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <!-- LEFT: LOGO -->
+    <a class="navbar-brand airbnb-logo" href="/listings">
+      <i class="fa-solid fa-compass"></i>
+      <span>Wanderlust</span>
+    </a>
+
+    <!-- CENTER: SEARCH BAR (ONLY ON INDEX) -->
+    <% if (typeof showSearch !== "undefined" && showSearch) { %>
+      <div class="navbar-search-wrapper">
+        <form action="/listings/search" method="get" class="search-form" role="search">
+          <input
+            class="search-input"
+            name="q"
+            type="text"
+            placeholder="Search your destination, cities, categories"
+            aria-label="Search"
+          />
+          <button class="search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+    <% } %>
+
+    <!-- RIGHT: Buttons -->
+    <div class="navbar-right d-flex align-items-center gap-2">
+
+      <a class="nav-link airbnb-host" href="/listings/new">
+        Wanderlust your home
+      </a>
+
+      <% if(!currUser){ %>
+        <a class="btn airbnb-btn-outline" href="/signup">Sign up</a>
+        <a class="btn airbnb-btn" href="/login">Login</a>
+      <% } %>
+
+      <% if(currUser){ %>
+        <div class="dropdown">
+          <button class="airbnb-profile" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-user"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/logout">Logout</a></li>
+          </ul>
+        </div>
+      <% } %>
+
+    </div>
+
+  </div>
+</nav>
